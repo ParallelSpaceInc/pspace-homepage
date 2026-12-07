@@ -67,11 +67,11 @@ export default function MainHeader() {
         <div className='w-full max-w-[1200px] flex items-center justify-between'>
           <Link href='/' className='shrink-0' onClick={closeMenu}>
             {language === 'ko' ? (
-              <img src={HEADER_LOGO_KO} alt='P.SPACE' className='h-7 w-auto' />
+              <img src={HEADER_LOGO_KO} alt='Parallel Space' className='h-7 w-auto' />
             ) : (
               <picture>
                 <source media='(width < 360px)' srcSet={HEADER_LOGO_EN_STACKED} />
-                <img src={HEADER_LOGO_EN} alt='P.SPACE' className='h-5 max-[360px]:h-7 w-auto' />
+                <img src={HEADER_LOGO_EN} alt='Parallel Space' className='h-5 max-[360px]:h-7 w-auto' />
               </picture>
             )}
           </Link>
