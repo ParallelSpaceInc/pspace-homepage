@@ -4,10 +4,13 @@ import { Link } from '@/i18n/navigation';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { APP_URL } from '@/lib/urls';
 
-const linkClass = 'text-[#b9c9d8] text-[14px] hover:text-white transition-colors';
+const FOOTER_LOGO_KO = '/assets/logos/company/PS_KR_Signature_Reverse.svg';
+const FOOTER_LOGO_EN = '/assets/logos/company/PS_EN_Signature_Horizontal_Reverse.svg';
+
+const linkClass ='text-[#b9c9d8] text-[14px] hover:text-white transition-colors';
 
 export default function MainFooter() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const year = new Date().getFullYear();
 
   return (
@@ -15,12 +18,11 @@ export default function MainFooter() {
       <div className='w-full max-w-[1200px] flex flex-col pt-[72px] pb-10'>
         <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] gap-10 border-b border-[#14304f] pb-[45px]'>
           <div className='flex flex-col gap-4'>
-            <div className='flex items-baseline gap-2.5'>
-              <span className='text-white font-extrabold text-[22px]'>P.SPACE</span>
-              <span className='text-[#b9c9d8] text-[11px] font-semibold tracking-[2.2px]'>
-                PARALLEL SPACE
-              </span>
-            </div>
+            <img
+              src={language === 'ko' ? FOOTER_LOGO_KO : FOOTER_LOGO_EN}
+              alt='Parallel Space'
+              className={`${language === 'ko' ? 'h-7' : 'h-5'} w-auto self-start`}
+            />
             <p className='text-[#b9c9d8] text-[14px] leading-[1.7] max-w-[320px]'>
               {t('mainFooter.tagline')}
             </p>

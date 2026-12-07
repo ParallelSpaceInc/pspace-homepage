@@ -7,8 +7,10 @@ import { Link } from '@/i18n/navigation';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { APP_URL } from '@/lib/urls';
 
-const HEADER_LOGO_KO = '/assets/logos/company/pspace_logo_header.png';
-const HEADER_LOGO_EN = '/assets/logos/company/Pspace_logo_en_b.svg';
+const HEADER_LOGO_KO = '/assets/logos/company/PS_KR_Signature_Color.svg';
+const HEADER_LOGO_EN = '/assets/logos/company/PS_EN_Signature_Horizontal_Color.svg';
+// 영문은 1줄(Horizontal)이 기본, 가로 폭이 부족한 구간에서만 2줄(Stacked) 사용
+const HEADER_LOGO_EN_STACKED = '/assets/logos/company/PS_EN_Signature_Stacked_Color.svg';
 
 const navLinkClass = 'text-[15px] font-semibold text-[#3a4a57] whitespace-nowrap';
 const mobileNavLinkClass = 'text-[16px] font-semibold text-[#3a4a57] py-2';
@@ -64,11 +66,14 @@ export default function MainHeader() {
       <header className='fixed top-0 left-0 right-0 z-50 w-full h-16 flex justify-center border-b border-[#bfbfbf]/30 bg-white px-4 md:px-[120px]'>
         <div className='w-full max-w-[1200px] flex items-center justify-between'>
           <Link href='/' className='shrink-0' onClick={closeMenu}>
-            <img
-              src={language === 'ko' ? HEADER_LOGO_KO : HEADER_LOGO_EN}
-              alt='P.SPACE'
-              className='h-7 w-[115px] object-contain'
-            />
+            {language === 'ko' ? (
+              <img src={HEADER_LOGO_KO} alt='Parallel Space' className='h-7 w-auto' />
+            ) : (
+              <picture>
+                <source media='(width < 360px)' srcSet={HEADER_LOGO_EN_STACKED} />
+                <img src={HEADER_LOGO_EN} alt='Parallel Space' className='h-5 max-[360px]:h-7 w-auto' />
+              </picture>
+            )}
           </Link>
           {/* ponytail: nav anchor targets map to homepage sections by best guess (no prototype links in Figma); confirm IA later.
               These route through '/' since this header now renders on every page, not just home — a
